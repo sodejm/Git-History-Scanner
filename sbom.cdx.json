@@ -1,0 +1,82 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "repository:sodejm/Git-History-Scanner",
+      "name": "Git-History-Scanner",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/sodejm/Git-History-Scanner"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "bom-ref": "file:gitHistoryScanner.py",
+      "name": "gitHistoryScanner.py",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0b0963e75f45cc4dbc99f2ae5656814f8a4a70f1ca59c5ec11a1a0908617bc4d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/gitpython@2.1.1",
+      "name": "GitPython",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/gitpython@2.1.1",
+      "description": "Version documented in README; no resolved lockfile or transitive inventory."
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/prettytable",
+      "name": "prettytable",
+      "purl": "pkg:pypi/prettytable",
+      "description": "Directly imported dependency; version is not pinned."
+    },
+    {
+      "type": "framework",
+      "bom-ref": "runtime:python-3",
+      "name": "Python",
+      "version": "3",
+      "description": "External runtime documented in README; version and distribution are not pinned."
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "repository:sodejm/Git-History-Scanner",
+      "dependsOn": [
+        "file:gitHistoryScanner.py",
+        "pkg:pypi/gitpython@2.1.1",
+        "pkg:pypi/prettytable",
+        "runtime:python-3"
+      ]
+    },
+    {
+      "ref": "file:gitHistoryScanner.py",
+      "dependsOn": [
+        "pkg:pypi/gitpython@2.1.1",
+        "pkg:pypi/prettytable",
+        "runtime:python-3"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/gitpython@2.1.1"
+    },
+    {
+      "ref": "pkg:pypi/prettytable"
+    },
+    {
+      "ref": "runtime:python-3"
+    }
+  ]
+}
